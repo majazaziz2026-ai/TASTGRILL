@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TASTY GRILL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Home Screen -->
+        <section id="home" class="screen active">
+            <div class="hero-bg"></div>
+            <div class="home-content">
+                <div class="logo-wrapper">
+                    <img src="607425076_1627826318790377_2071910450779967825_n.jpg" alt="Tasty Grill Logo"
+                        class="logo glow-img">
+                </div>
+                <h1 class="brand-title">TASTY GRILL</h1>
+                <button class="btn flame-btn pulse" onclick="navigate('menu', 'forward')">
+                    ابدأ الطلب <i class="fas fa-fire"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Menu Screen -->
+        <section id="menu" class="screen hide-right">
+            <header class="app-header">
+                <h2>قائمة الطعام</h2>
+            </header>
+
+            <div class="categories-scroll">
+                <div class="categories-wrapper" id="categories-wrapper"></div>
+            </div>
+
+            <main class="menu-list" id="menu-list"></main>
+        </section>
+
+        <!-- Floating Cart -->
+        <div id="floating-cart" class="floating-cart hidden bounce-in" onclick="navigate('cart', 'forward')">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cart-badge">0</span>
+        </div>
+
+        <!-- Cart Screen -->
+        <section id="cart" class="screen hide-right">
+            <header class="app-header">
+                <button class="back-btn" onclick="navigate('menu', 'back')"><i class="fas fa-arrow-right"></i></button>
+                <h2>سلة الطلبات</h2>
+            </header>
+
+            <main class="cart-content">
+                <div id="cart-items" class="cart-items-list"></div>
+
+                <div id="empty-cart" class="empty-state hidden">
+                    <i class="fas fa-shopping-basket"></i>
+                    <p>السلة فارغة حالياً</p>
+                    <button class="btn outline-btn" onclick="navigate('menu', 'back')">تصفح المنيو</button>
+                </div>
+
+                <div id="checkout-section" class="checkout-section hidden">
+                    <div class="total-bar">
+                        <span>المجموع:</span>
+                        <span class="price"><span id="total-price">0</span> ₪</span>
+                    </div>
+
+                    <div class="customer-form">
+                        <h3>معلومات التوصيل</h3>
+                        <div class="input-box">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="cust-name" placeholder="الاسم الكامل (3 مقاطع على الأقل)" required>
+                        </div>
+                        <div class="input-box">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="cust-address" placeholder="العنوان أو الحي (مطلوب)" required>
+                        </div>
+                        <div class="input-box">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="cust-phone" placeholder="رقم التواصل (مثال: 0591234567)" required>
+                        </div>
+                        <div class="input-box">
+                            <i class="fas fa-comment-dots"></i>
+                            <textarea id="cust-notes" placeholder="ملاحظات إضافية للمطعم (اختياري)..."></textarea>
+                        </div>
+
+                        <button class="btn whatsapp-btn" onclick="sendOrder()">
+                            <i class="fab fa-whatsapp"></i> إرسال الطلب
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification">تمت الإضافة للسلة بنجاح!</div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

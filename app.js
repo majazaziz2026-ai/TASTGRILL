@@ -263,5 +263,5 @@ function sendOrder() {
     template += `شكراً لكم،\nيرجى تأكيد الطلب عند الاستلام.`;
 
     const encoded = encodeURIComponent(template);
-    window.open(`https://wa.me/972598001109?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/972598000890?text=${encoded}`, '_blank');
 }
